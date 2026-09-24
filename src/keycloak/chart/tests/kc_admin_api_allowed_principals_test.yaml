@@ -25,6 +25,17 @@ tests:
             - istio-admin-gateway
             - pepr-system
 
+  - it: should additionally exempt the tenant gateway from the broad admin deny when path routing is enabled
+    set:
+      pathRouting: true
+    asserts:
+      - equal:
+          path: 'spec.rules[?(@.to[0].operation.paths[0]=="/admin*")].from[0].source.notNamespaces'
+          value:
+            - istio-tenant-gateway
+            - istio-admin-gateway
+            - pepr-system
+
   - it: should keep configured principals exempt from the broad admin deny
     set:
       adminApiAllowedPrincipals:

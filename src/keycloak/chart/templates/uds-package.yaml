@@ -217,7 +217,6 @@ spec:
         service: keycloak-http
         selector:
           app.kubernetes.io/name: keycloak
-        gateway: admin
         host: {{ ternary "." "keycloak" (eq (include "keycloak.pathRouting.enabled" .) "true") | quote }}
         port: 8080
         advancedHTTP:
@@ -242,7 +241,6 @@ spec:
         service: keycloak-http
         selector:
           app.kubernetes.io/name: keycloak
-        gateway: admin
         host: {{ ternary "." "keycloak" (eq (include "keycloak.pathRouting.enabled" .) "true") | quote }}
         port: 8080
         {{- if and (ne (include "keycloak.pathRouting.enabled" .) "true") .Values.uptime.enabled }}

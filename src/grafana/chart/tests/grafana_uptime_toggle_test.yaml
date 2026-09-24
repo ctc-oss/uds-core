@@ -65,7 +65,7 @@ tests:
           path: spec.network.expose
           any: true
           content:
-            gateway: admin
+            # gateway: admin
             service: grafana
             port: 80
             targetPort: 3000

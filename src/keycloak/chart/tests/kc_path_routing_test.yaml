@@ -80,7 +80,7 @@ tests:
           content: --hostname=https://example.com/bar/sso
       - contains:
           path: spec.template.spec.containers[0].args
-          content: --hostname-admin=https://admin.example.com/bar/admin/keycloak
+          content: --hostname-admin=https://example.com/bar/admin/keycloak
       - contains:
           path: spec.template.spec.containers[0].env
           content:
@@ -90,7 +90,7 @@ tests:
           path: spec.template.spec.containers[0].env
           content:
             name: UDS_ADMIN_URL
-            value: https://admin.example.com/bar/admin/keycloak
+            value: https://example.com/bar/admin/keycloak
 
   - it: should protect the shared host from path parameter bypasses
     template: path-parameter-envoyfilter.yaml
@@ -100,7 +100,17 @@ tests:
           pattern: host == "example.com"
       - matchRegex:
           path: spec.configPatches[0].patch.value.typed_config.inlineCode
-          pattern: host == "admin.example.com"
+          pattern: host == "example.com"
+
+  - it: should allow admin paths from the tenant gateway when path routing is enabled
+    template: istio-authpol-admin.yaml
+    asserts:
+      - equal:
+          path: 'spec.rules[?(@.to[0].operation.paths[0]=="/admin*")].from[0].source.notNamespaces'
+          value:
+            - istio-tenant-gateway
+            - istio-admin-gateway
+            - pepr-system
 
   - it: should allow master realm browser auth endpoints for admin console
     template: istio-authpol-admin.yaml

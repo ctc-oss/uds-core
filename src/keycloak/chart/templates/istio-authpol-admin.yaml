@@ -30,6 +30,9 @@ spec:
       from:
         - source:
             notNamespaces:
+              {{- if eq (include "keycloak.pathRouting.enabled" .) "true" }}
+              - istio-tenant-gateway
+              {{- end }}
               - istio-admin-gateway
               - "pepr-system"
             notPrincipals:

@@ -28,7 +28,7 @@ tests:
           path: spec.network.expose
           any: true
           content:
-            gateway: admin
+            # gateway: admin
             uptime:
               checks:
                 paths:
@@ -38,7 +38,7 @@ tests:
           path: spec.network.expose
           any: true
           content:
-            gateway: admin
+            # gateway: admin
             uptime:
               checks:
                 paths:
@@ -88,7 +88,7 @@ tests:
           path: spec.network.expose
           any: true
           content:
-            gateway: admin
+            # gateway: admin
             uptime:
               checks:
                 paths:
@@ -98,7 +98,7 @@ tests:
           path: spec.network.expose
           any: true
           content:
-            gateway: admin
+            # gateway: admin
             uptime:
               checks:
                 paths:
@@ -129,7 +129,7 @@ tests:
           any: true
           content:
             host: .
-            gateway: admin
+            # gateway: admin
             uptime:
               checks:
                 paths:
@@ -152,6 +152,6 @@ tests:
           path: spec.network.expose
           any: true
           content:
-            gateway: admin
+            # gateway: admin
             service: keycloak-http
             port: 8080

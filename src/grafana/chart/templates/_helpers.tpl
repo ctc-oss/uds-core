@@ -135,7 +135,11 @@ Create the name of the service account to use
 {{- end -}}
 
 {{- define "grafana.adminHost" -}}
+{{- if eq (include "grafana.pathRouting.enabled" .) "true" -}}
+{{- include "grafana.host" . -}}
+{{- else -}}
 {{- include "grafana.adminDomain" . -}}
+{{- end -}}
 {{- end -}}
 
 {{- define "grafana.externalUrl" -}}

@@ -112,7 +112,11 @@ Create the service DNS name.
 {{- end -}}
 
 {{- define "keycloak.adminHost" -}}
+{{- if eq (include "keycloak.pathRouting.enabled" .) "true" -}}
+{{- include "keycloak.host" . -}}
+{{- else -}}
 {{- include "keycloak.adminDomain" . -}}
+{{- end -}}
 {{- end -}}
 
 {{- define "keycloak.ssoPath" -}}

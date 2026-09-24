@@ -37,8 +37,8 @@ tests:
       - equal:
           path: spec.sso[0].redirectUris
           value:
-            - https://admin.example.com/bar/admin/grafana/login/generic_oauth
-            - https://admin.example.com/bar/admin/grafana/login
+            - https://example.com/bar/admin/grafana/login/generic_oauth
+            - https://example.com/bar/admin/grafana/login
       - equal:
           path: spec.network.expose[0].advancedHTTP.match[0].uri.prefix
           value: /bar/admin/grafana
